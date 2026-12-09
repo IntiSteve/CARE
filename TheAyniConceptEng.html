@@ -333,7 +333,7 @@ h2{font-size:54px;margin-bottom:18px;max-width:1390px}
 .tag2 em{font-style:normal;color:var(--amber)}
 .jflow{position:absolute;left:4%;right:4%;top:27px;height:12px;pointer-events:none;overflow:hidden;z-index:2}
 .jflow i{position:absolute;top:2px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--teal),0 0 4px #fff;opacity:0}
-.slide.active .jflow i{animation:flow 4.2s linear infinite;animation-delay:var(--fd)}
+.slide.active .jflow i{animation:flow 4.2s linear 2;animation-delay:var(--fd)}
 @keyframes flow{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
 .jflowlab{position:absolute;top:-30px;left:4%;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700;opacity:0}
 .slide.active .jflowlab{animation:fade .8s 8.6s ease forwards}
@@ -511,7 +511,7 @@ const S=[
 <div class="journey five">
   <div class="jline"></div>
   <div class="jflowlab">→ Her use, recorded with her consent, feeds every step</div>
-  <div class="jflow"><i style="--fd:8.6s"></i><i style="--fd:9.6s"></i><i style="--fd:10.6s"></i><i style="--fd:11.6s"></i></div>
+  <div class="jflow"><i style="--fd:8.6s"></i><i style="--fd:9.4s"></i><i style="--fd:10.2s"></i></div>
   <div class="jstep" style="--d:6.6s"><div class="jn">1</div><b>Today’s AI, made to fit her life</b><span>By voice, in her language, at her level.</span></div>
   <div class="jstep" style="--d:7.3s"><div class="jn">2</div><b>She shapes the next tools</b><span>Her use, with consent, improves today’s tools and shapes tomorrow’s.</span></div>
   <div class="jstep" style="--d:8.0s"><div class="jn">3</div><b>She builds her own</b><span>Now she can ask for tools of her own.</span></div>
@@ -519,7 +519,7 @@ const S=[
   <div class="jstep j5" style="--d:9.8s"><div class="jn">5</div><b>She has a stake in the AI revolution</b><span>She bends it to her own ends, and can compete on fairer terms.</span></div>
 </div>
 <div class="loop pp" style="--d:11s"><p><b>The route is data and iteration.</b> Each use, recorded with her consent, improves today’s tools and puts her needs and aspirations into the next ones. Round after round, the tools become hers.</p>
-  <div class="lchips"><span class="lc">She uses a tool</span><em>→</em><span class="lc">Her use is recorded, with consent</span><em>→</em><span class="lc">The tool improves</span><em>→</em><span class="lc">New tools reflect her</span><em>→</em><span class="lc">She uses them more</span><span class="back">↺</span></div></div>`},
+  <div class="lchips"><span class="lc">She uses a tool</span><em>→</em><span class="lc">Her use is recorded, with consent</span><em>→</em><span class="lc">The tool improves</span><em>→</em><span class="lc">New tools reflect her</span><em>→</em><span class="lc">She uses them more</span></div></div>`},
 
 /* 1 · where it starts */
 {kicker:"Ayni · where it could start",title:"Where Ayni could start",html:`
@@ -924,7 +924,8 @@ function people(sl){
 
 function loopChips(sl){
   const cs=[...sl.querySelectorAll('.lc')]; if(!cs.length) return; cs.forEach(c=>c.classList.remove('hot'));
-  let k=0; const step=()=>{cs.forEach((c,i)=>c.classList.toggle('hot',i===k%cs.length));k++;at(1500,step);};
+  let k=0; const n=cs.length*2;
+  const step=()=>{ if(k>=n){cs.forEach(c=>c.classList.add('hot'));return;} cs.forEach((c,i)=>c.classList.toggle('hot',i===k%cs.length)); k++; at(1500,step); };
   at(12000,step);
 }
 
